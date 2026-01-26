@@ -36,7 +36,7 @@ export default function LoginPage() {
 
     try {
       await authService.login(data);
-      window.location.href = '/pokemon';
+      router.push('/pokemon');
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message || 'Login failed. Please check your credentials.');

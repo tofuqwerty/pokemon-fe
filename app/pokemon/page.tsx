@@ -12,7 +12,6 @@ export default function PokemonPage() {
   const [allPokemons, setAllPokemons] = useState<Pokemon[]>([]);
   const [loading, setLoading] = useState(true);
   const [listLoading, setListLoading] = useState(false);
-  const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -47,7 +46,6 @@ export default function PokemonPage() {
 
   const fetchLatestPokemons = async () => {
     setLoading(true);
-    setError('');
     try {
       const response = await pokemonService.getAll({
         page: 1,
@@ -58,8 +56,7 @@ export default function PokemonPage() {
         setTotalPokemon(response.data.total);
       }
     } catch (err) {
-      setError('Failed to fetch pokemon data');
-      console.error(err);
+      console.error('Failed to fetch pokemon data:', err);
     } finally {
       setLoading(false);
     }
@@ -88,6 +85,7 @@ export default function PokemonPage() {
     if (pokemonListOpen) {
       fetchAllPokemons();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pokemonListOpen, currentPage]);
 
   const handleSearch = (e: React.FormEvent) => {
