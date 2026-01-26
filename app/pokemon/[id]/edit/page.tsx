@@ -4,20 +4,9 @@ import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { pokemonSchema } from '@/schema/pokemon';
+import { pokemonSchema, PokemonFormData } from '@/schema/pokemon';
 import { pokemonService } from '@/lib/pokemon';
 import { Pokemon } from '@/@types/pokemon';
-
-type PokemonFormInputs = {
-  name: string;
-  species: string;
-  type: string;
-  hp: number;
-  attack: number;
-  defense: number;
-  speed: number;
-  image?: FileList;
-};
 
 export default function EditPokemonPage() {
   const router = useRouter();
@@ -35,7 +24,7 @@ export default function EditPokemonPage() {
     formState: { errors },
     setValue,
     watch,
-  } = useForm<PokemonFormInputs>({
+  } = useForm<PokemonFormData>({
     resolver: zodResolver(pokemonSchema),
   });
 
@@ -70,17 +59,16 @@ export default function EditPokemonPage() {
 
   const imageFile = watch('image');
   useEffect(() => {
-    if (imageFile && imageFile.length > 0) {
-      const file = imageFile[0];
+    if (imageFile) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(imageFile);
     }
   }, [imageFile]);
 
-  const onSubmit = async (data: PokemonFormInputs) => {
+  const onSubmit = async (data: PokemonFormData) => {
     setIsLoading(true);
     setError('');
 
@@ -94,8 +82,8 @@ export default function EditPokemonPage() {
       formData.append('defense', data.defense.toString());
       formData.append('speed', data.speed.toString());
 
-      if (data.image && data.image.length > 0) {
-        formData.append('image', data.image[0]);
+      if (data.image) {
+        formData.append('image', data.image);
       }
 
       await pokemonService.update(pokemonId, formData);
@@ -164,7 +152,14 @@ export default function EditPokemonPage() {
                 <input
                   type="file"
                   accept="image/*"
-                  {...register('image')}
+                  {...register('image', {
+                    onChange: (e) => {
+                      const files = e.target.files;
+                      if (files && files.length > 0) {
+                        setValue('image', files[0]);
+                      }
+                    }
+                  })}
                   className="hidden"
                   id="image-upload"
                 />
