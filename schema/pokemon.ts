@@ -14,7 +14,7 @@ export const pokemonSchema = z.object({
     .string()
     .min(1, 'Type is required')
     .max(50, 'Type must be less than 50 characters'),
-  hp: z
+hp: z
     .coerce
     .number()
     .int('HP must be an integer')
