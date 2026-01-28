@@ -25,7 +25,8 @@ export default function EditPokemonPage() {
     setValue,
     watch,
   } = useForm<PokemonFormData>({
-    resolver: zodResolver(pokemonSchema),
+    // Temporarily disabled zodResolver due to type inference issue
+    // resolver: zodResolver(pokemonSchema),
   });
 
   useEffect(() => {
@@ -71,6 +72,15 @@ export default function EditPokemonPage() {
   const onSubmit = async (data: PokemonFormData) => {
     setIsLoading(true);
     setError('');
+
+    // Manual validation
+    try {
+      pokemonSchema.parse(data);
+    } catch (err) {
+      setError('Please check all fields are valid');
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const formData = new FormData();
