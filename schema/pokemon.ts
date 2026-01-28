@@ -14,30 +14,22 @@ export const pokemonSchema = z.object({
     .string()
     .min(1, 'Type is required')
     .max(50, 'Type must be less than 50 characters'),
-hp: z
-    .coerce
-    .number()
-    .int('HP must be an integer')
-    .min(1, 'HP must be at least 1')
-    .max(999, 'HP must be less than 1000'),
-  attack: z
-    .coerce
-    .number()
-    .int('Attack must be an integer')
-    .min(1, 'Attack must be at least 1')
-    .max(999, 'Attack must be less than 1000'),
-  defense: z
-    .coerce
-    .number()
-    .int('Defense must be an integer')
-    .min(1, 'Defense must be at least 1')
-    .max(999, 'Defense must be less than 1000'),
-  speed: z
-    .coerce
-    .number()
-    .int('Speed must be an integer')
-    .min(1, 'Speed must be at least 1')
-    .max(999, 'Speed must be less than 1000'),
+  hp: z.preprocess(
+    (val) => (val === '' ? undefined : Number(val)),
+    z.number().int('HP must be an integer').min(1, 'HP must be at least 1').max(999, 'HP must be less than 1000')
+  ),
+  attack: z.preprocess(
+    (val) => (val === '' ? undefined : Number(val)),
+    z.number().int('Attack must be an integer').min(1, 'Attack must be at least 1').max(999, 'Attack must be less than 1000')
+  ),
+  defense: z.preprocess(
+    (val) => (val === '' ? undefined : Number(val)),
+    z.number().int('Defense must be an integer').min(1, 'Defense must be at least 1').max(999, 'Defense must be less than 1000')
+  ),
+  speed: z.preprocess(
+    (val) => (val === '' ? undefined : Number(val)),
+    z.number().int('Speed must be an integer').min(1, 'Speed must be at least 1').max(999, 'Speed must be less than 1000')
+  ),
   image: z
     .instanceof(File)
     .optional()
