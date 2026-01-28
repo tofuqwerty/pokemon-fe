@@ -34,13 +34,6 @@ export default function CreatePokemonPage() {
       reader.readAsDataURL(imageFile);
     }
   }, [imageFile]);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  }, [imageFile]);
 
   const onSubmit = async (data: PokemonFormData) => {
     setIsLoading(true);
